@@ -1,6 +1,6 @@
 /* Pandith Dr. Srinivas Sharma – site behaviour
    1 language switch   2 preloader + progress + header   3 mobile menu
-   4 hero slider       5 petals                          6 scroll reveal
+   4 hero slider       5 (petals removed in v4)                          6 scroll reveal
    7 rashi selector    8 yantra filters + quick view     9 articles + gallery modal
    10 booking form (opens SMS to Guruji)                 11 start */
 (function () {
@@ -53,7 +53,7 @@
   /* ---------- 4. hero slider (background + headline change together) ---------- */
   var slides = $$(".slide"), texts = $$(".ht"), dots = $$("#dots button"), cur = 0, timer;
   function go(i) {
-    cur = (i + slides.length) % slides.length;
+    cur = (i + texts.length) % texts.length;
     [slides, texts, dots].forEach(function (g) { g.forEach(function (el, j) { el.classList.toggle("on", j === cur); }); });
   }
   function auto() { clearInterval(timer); if (!reduce) timer = setInterval(function () { go(cur + 1); }, 6000); }
@@ -86,7 +86,7 @@
   var rGrid = $("#rGrid");
   glyphs.forEach(function (g, i) {
     var b = document.createElement("button");
-    b.type = "button"; b.innerHTML = "<span>" + g + "\uFE0E</span><em></em>";
+    b.type = "button"; b.style.setProperty("--i", i); b.innerHTML = "<span>" + g + "\uFE0E</span><em></em>";
     b.addEventListener("click", function () { showRashi(i); });
     rGrid.appendChild(b);
   });
@@ -158,8 +158,8 @@
   });
 
   /* ---------- 6. scroll reveal (staggered in groups) ---------- */
-  var groups = [".tr", ".medal", ".prob", ".svc", ".y-card", ".pj", ".steps li", ".gal figure", ".faq-list details", ".ar",
-    ".sec-head", ".gj-copy", ".gj-photo", ".ct-photo", ".ct-copy", ".y-note", ".y-tabs", ".r-card", ".r-grid", ".phone", ".video-copy", ".book-side", ".book-form"];
+  var groups = [".prob", ".svc", ".y-card", ".pj", ".steps li", ".gal figure", ".faq-list details", ".ar", ".sec-head", ".svc-media",
+    ".gj-copy", ".gj-photos figure", ".r-wheel", ".r-side", ".pj-head", ".phone", ".process-body > h2", ".book-side", ".book-form", ".faq-head", ".ct-in", ".y-note"];
   var els = [];
   groups.forEach(function (sel) { $$(sel).forEach(function (el, i) { el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 0.09 + "s"; els.push(el); }); });
   if ("IntersectionObserver" in window) {
